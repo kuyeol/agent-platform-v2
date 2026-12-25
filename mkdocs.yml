@@ -1,0 +1,101 @@
+site_name: Agent Platform 문서
+site_description: 서비스 및 플러그인 문서 스켈레톤
+
+theme:
+  name: material
+  language: ko
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - tables
+  - fenced_code
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+exclude_docs: |
+  /_templates/
+  /DOCS_GUIDE.md
+  /api/specs/.gitkeep
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+
+nav:
+  - 개요: index.md
+  - 아키텍처:
+      - 전체 구조: architecture/overview.md
+      - 이관 이야기: architecture/migration-story.md
+      - 설계 의사결정: architecture/decisions.md
+  - API 및 이벤트: api/index.md
+  - 하드닝 로드맵: hardening/index.md
+  - Services:
+      - AI:
+          - ai-chat-service:
+              - 요약 및 API: services/ai/ai-chat-service/index.md
+              - 내부 구현: services/ai/ai-chat-service/internals.md
+              - 실행 흐름: services/ai/ai-chat-service/flow.md
+              - 하드닝: services/ai/ai-chat-service/hardening.md
+          - rag-service:
+              - 요약 및 API: services/ai/rag-service/index.md
+              - 내부 구현: services/ai/rag-service/internals.md
+              - 실행 흐름: services/ai/rag-service/flow.md
+              - 하드닝: services/ai/rag-service/hardening.md
+      - Identity:
+          - auth-service:
+              - 요약 및 API: services/identity/auth-service/index.md
+              - 내부 구현: services/identity/auth-service/internals.md
+              - 실행 흐름: services/identity/auth-service/flow.md
+              - 하드닝: services/identity/auth-service/hardening.md
+          - keycloak-user-query-service:
+              - 요약 및 API: services/identity/keycloak-user-query-service/index.md
+              - 내부 구현: services/identity/keycloak-user-query-service/internals.md
+              - 실행 흐름: services/identity/keycloak-user-query-service/flow.md
+              - 하드닝: services/identity/keycloak-user-query-service/hardening.md
+      - Security:
+          - app-secret-manager:
+              - 요약 및 API: services/security/app-secret-manager/index.md
+              - 내부 구현: services/security/app-secret-manager/internals.md
+              - 실행 흐름: services/security/app-secret-manager/flow.md
+              - 하드닝: services/security/app-secret-manager/hardening.md
+          - vault-unseal-service:
+              - 요약 및 API: services/security/vault-unseal-service/index.md
+              - 내부 구현: services/security/vault-unseal-service/internals.md
+              - 실행 흐름: services/security/vault-unseal-service/flow.md
+              - 하드닝: services/security/vault-unseal-service/hardening.md
+      - Platform:
+          - storage-service:
+              - 요약 및 API: services/platform/storage-service/index.md
+              - 내부 구현: services/platform/storage-service/internals.md
+              - 실행 흐름: services/platform/storage-service/flow.md
+              - 하드닝: services/platform/storage-service/hardening.md
+          - docker-agent:
+              - 요약 및 API: services/platform/docker-agent/index.md
+              - 내부 구현: services/platform/docker-agent/internals.md
+              - 실행 흐름: services/platform/docker-agent/flow.md
+              - 하드닝: services/platform/docker-agent/hardening.md
+  - Plugins:
+      - keycloak-kafka-spi:
+          - 요약 및 API: plugins/keycloak-kafka-spi/index.md
+          - 내부 구현: plugins/keycloak-kafka-spi/internals.md
+          - 실행 흐름: plugins/keycloak-kafka-spi/flow.md
+          - 하드닝: plugins/keycloak-kafka-spi/hardening.md

@@ -38,6 +38,8 @@ application-secret.properties
 
 # Vault / Keycloak 민감 산출물
 *unseal*
+!docs/services/security/vault-unseal-service/
+!docs/services/security/vault-unseal-service/**
 *root-token*
 *.vault-token
 *realm-export*.json
@@ -56,6 +58,9 @@ out/
 *.ear
 hs_err_pid*
 replay_pid*
+
+# MkDocs build output
+/site/
 
 # =========================
 # Python / AI / Lab
