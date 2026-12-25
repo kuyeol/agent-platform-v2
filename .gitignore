@@ -6,7 +6,7 @@
 !.env.example
 !.env.template
 
-ignore/
+.ignore/
 
 
 # 인증서 / 키 파일
