@@ -98,7 +98,7 @@ graph LR
 - `mkdocs.yml`에 요청된 테마·검색·확장·Mermaid·배포 제외·전체 `nav` 및 앵커 검증을 구성한다.
 - 모든 공개 페이지와 탐색 항목의 대응 및 제외 문서로 향하는 링크 부재를 확인한다.
 
-### * Step 4: Pages 자동 배포와 엄격 검증 구성
+### ✓ Step 4: Pages 자동 배포와 엄격 검증 구성
 GitHub Actions 배포와 스켈레톤 검증 경로가 준비된다.
 - `.github/workflows/deploy-docs.yml`에 요청된 필터·수동 실행·최소 권한·엄격 빌드·아티팩트 및 Pages 배포를 구성한다.
 - `.gitignore`에 `/site/`와 해당 `vault-unseal-service/` 문서 디렉터리만을 위한 예외를 추가하고 기존 보안 규칙을 보존한다.
